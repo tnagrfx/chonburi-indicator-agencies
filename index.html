@@ -92,6 +92,10 @@ table.t td.k{font-size:13px;color:var(--mu);white-space:nowrap}
 .gchip{font:600 12px var(--fd);color:var(--gc);background:var(--gb);border-radius:4px;padding:0 6px;white-space:nowrap}
 abbr{text-decoration:underline dotted var(--mu);cursor:help}
 #tab-sk .card{padding:16px;overflow-x:auto}#pan .card{overflow:visible}
+.toc{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 8px;padding:12px 0;border-top:1px solid var(--ru);border-bottom:1px solid var(--ru)}
+.toc a{font:600 15px var(--fd);color:var(--ink);text-decoration:none}.toc a:hover{text-decoration:underline}
+.toc a span{display:block;font:500 12.5px var(--fd);color:var(--mu)}
+.sec2{margin-top:72px;padding-top:28px;border-top:1px solid var(--ru)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px;border-bottom:1px solid var(--ru)}
 .tabs button{font:600 15px var(--fd);background:none;border:none;border-bottom:3px solid transparent;color:var(--mu);padding:8px 4px 10px;margin-right:18px;cursor:pointer}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
@@ -102,9 +106,9 @@ h2.sec{font-size:24px;margin-top:22px}</style></head><body>
 <div class="wrap">
 <div class="eyebrow">ผังนโยบายระดับจังหวัดชลบุรี พ.ศ. 2580 · รายงานความก้าวหน้าครั้งที่ 2 (ฉบับกระชับ)</div>
 <h1>เป้าหมาย ตัวชี้วัด แผนผังรายสาขา และหน่วยงานหลัก</h1>
-<p class="lede">สองแผนภาพที่ตอบคำถามเดียวกันจากคนละทาง แผนภาพแรกไล่จากเป้าหมายการพัฒนาผ่านมาตรการ 159 รายการไปถึงหน่วยงานผู้ดำเนินการ แผนภาพที่สองไล่จากตัวชี้วัด 86 ตัวไปยังแผนผังเจ้าภาพและหน่วยงานที่ขับเคลื่อนตัวชี้วัดนั้น</p>
-<div class="tabs" role="tablist"><button role="tab" data-t="sk">1 · สายเชื่อมโยงมาตรการ<span>เป้าหมาย → ด้าน → แผนผัง → หน่วยงาน</span></button><button role="tab" data-t="ag">2 · กลุ่มตัวชี้วัด<span>ด้าน → กลุ่ม → ตัวชี้วัด → แผนผังเจ้าภาพ → หน่วยงาน</span></button></div><section id="tab-sk">
-<h2 class="sec">เป้าหมาย → ด้านมาตรการ → แผนผังรายสาขา → หน่วยงานหลัก</h2>
+<p class="lede">สองแผนภาพในหน้าเดียว ตอบคำถามเดียวกันจากคนละทาง แผนภาพแรกไล่จากเป้าหมายการพัฒนาผ่านมาตรการ 159 รายการไปถึงหน่วยงานผู้ดำเนินการ แผนภาพที่สองไล่จากตัวชี้วัด 86 ตัวไปยังแผนผังเจ้าภาพและหน่วยงานที่ขับเคลื่อนตัวชี้วัดนั้น</p>
+<nav class="toc"><a href="#measures">1 · สายเชื่อมโยงมาตรการ <span>เป้าหมาย → ด้าน → แผนผัง → หน่วยงาน</span></a><a href="#indicators">2 · กลุ่มตัวชี้วัด <span>ด้าน → กลุ่ม → ตัวชี้วัด → แผนผังเจ้าภาพ → หน่วยงาน</span></a></nav><section id="tab-sk"><a id="measures"></a>
+<h2 class="sec">1 · เป้าหมาย → ด้านมาตรการ → แผนผังรายสาขา → หน่วยงานหลัก</h2>
 <p class="lede">สายไหลของมาตรการ 159 รายการ จากเป้าหมายการพัฒนา 5 ข้อ ผ่านด้านมาตรการ 7 ด้านและแผนผังรายสาขา 14 แผนผัง ไปถึงหน่วยงานหลักผู้ดำเนินการ ความกว้างของสายคือจำนวนมาตรการ ชี้ที่กล่องใดเพื่อเห็นสายย่อยของกล่องนั้นตลอดทั้งเส้นทาง คลิกเพื่อตรึงและดูรายการมาตรการด้านล่าง</p>
 <div class="ctl">
 <label>แสดงหน่วยงาน <select id="sktopn"><option value="10">10 อันดับแรก</option><option value="15" selected>15 อันดับแรก</option><option value="25">25 อันดับแรก</option></select></label>
@@ -119,7 +123,7 @@ h2.sec{font-size:24px;margin-top:22px}</style></head><body>
 <li>สีของกล่องแผนผังรายสาขาและสายที่ออกจากแผนผังไปยังหน่วยงานแยกตามแผนผัง สีของกล่องหน่วยงานแยกตามกลุ่มหน่วยงาน 6 กลุ่ม ได้แก่ ส่วนกลาง ส่วนภูมิภาคและหน่วยงานในจังหวัด องค์กรปกครองส่วนท้องถิ่น รัฐวิสาหกิจ องค์การมหาชนและหน่วยงานพิเศษ (เช่น สกพอ. กนอ. กปภ. กฟภ.) สถาบันการศึกษาและสถานพยาบาล และภาคเอกชน การจัดกลุ่มเป็นการวิเคราะห์ของที่ปรึกษาตามสถานะของหน่วยงาน</li>
 <li>ชื่อ อปท. ทุกรูปแบบ (เช่น อปท. 6 แห่ง, อปท.ในพื้นที่เป้าหมาย) รวมเป็น อปท. ชื่อเต็มของชื่อย่อตามตารางที่ 4-1 ของรายงาน ชี้ที่ชื่อเพื่อดู</li>
 </ul>
-</section><section id="tab-ag"><h2 class="sec">กลุ่มตัวชี้วัด → แผนผังเจ้าภาพ → หน่วยงานหลัก</h2><p class="mu" style="max-width:78ch">ตัวชี้วัดทั้ง 86 ตัว (ระดับจังหวัดและแผนผังรายสาขา) จัดตามด้านและกลุ่มย่อย โยงไปยังแผนผังเจ้าภาพ แล้วต่อไปยังหน่วยงานหลักที่รับผิดชอบมาตรการซึ่งขับเคลื่อนตัวชี้วัดนั้น ชี้ที่กล่องใดเพื่อไล่เส้นทาง คลิกเพื่อตรึงและดูรายละเอียดในแถบด้านบน</p><div class="kpis" id="kpis"></div>
+</section><section id="tab-ag" class="sec2"><a id="indicators"></a><h2 class="sec">2 · กลุ่มตัวชี้วัด → แผนผังเจ้าภาพ → หน่วยงานหลัก</h2><p class="mu" style="max-width:78ch">ตัวชี้วัดทั้ง 86 ตัว (ระดับจังหวัดและแผนผังรายสาขา) จัดตามด้านและกลุ่มย่อย โยงไปยังแผนผังเจ้าภาพ แล้วต่อไปยังหน่วยงานหลักที่รับผิดชอบมาตรการซึ่งขับเคลื่อนตัวชี้วัดนั้น ชี้ที่กล่องใดเพื่อไล่เส้นทาง คลิกเพื่อตรึงและดูรายละเอียดในแถบด้านบน</p><div class="kpis" id="kpis"></div>
 <div class="ctl">
 <label>แสดงหน่วยงาน <select id="topn"><option value="15">15 อันดับแรก</option><option value="25" selected>25 อันดับแรก</option><option value="40">40 อันดับแรก</option><option value="999">ทั้งหมด</option></select></label>
 <label><input type="checkbox" id="provonly"> เฉพาะตัวชี้วัดระดับจังหวัด</label>
@@ -234,7 +238,7 @@ function wire(){$('#dg').querySelectorAll('.n').forEach(x=>{const id=x.dataset.i
  const c=()=>{if(pinned===id){pinned=null;show(null)}else{pinned=id;show(id)}};x.onclick=c;x.onkeydown=e=>{if(e.key==='Enter')c()}})}
 $('#topn').onchange=()=>{pinned=null;build()};$('#provonly').onchange=()=>{pinned=null;build()};
 build();
-addEventListener('resize',()=>G&&!$('#tab-ag').hidden&&layout());window.__agLayout=()=>G&&layout();
+addEventListener('resize',()=>G&&layout());window.__agLayout=()=>G&&layout();
 if(document.fonts)document.fonts.ready.then(()=>layout());
 })();
 (()=>{
@@ -326,7 +330,5 @@ function panel(id){const n=S.nd[id],ms=M.filter(m=>n.ms.has(m.i));
 $('#sktopn').onchange=build;
 build();
 })();
-(()=>{const bs=document.querySelectorAll('.tabs button');
-const sel=t=>{bs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['sk','ag'].forEach(x=>document.getElementById('tab-'+x).hidden=x!==t);if(t==='ag'&&window.__agLayout)requestAnimationFrame(()=>window.__agLayout());try{history.replaceState(null,'','#'+(t==='ag'?'indicators':'measures'))}catch(e){}};
-bs.forEach(b=>b.onclick=()=>sel(b.dataset.t));sel(location.hash==='#indicators'?'ag':'sk')})();</script>
+if(location.hash)setTimeout(()=>{const e=document.querySelector(location.hash);if(e)e.scrollIntoView()},300);</script>
 </body></html>
