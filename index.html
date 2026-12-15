@@ -39,7 +39,7 @@ h2{font-size:22px;font-weight:600}
 #info .cl span b{font:500 11.5px var(--fm);color:var(--mu);margin-left:4px}
 .card{background:var(--sf);border:1px solid var(--ru);border-radius:12px}
 .dg{position:relative;padding:14px 16px 18px;overflow-x:auto}
-.dgi{position:relative;display:grid;grid-template-columns:140px 190px minmax(380px,1fr) 210px;column-gap:56px;min-width:1100px}
+.dgi{position:relative;display:grid;grid-template-columns:128px 170px minmax(330px,1fr) 170px 180px;column-gap:48px;min-width:1180px}
 .dgi svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .ch{font:600 12.5px var(--fd);color:var(--mu);margin-bottom:8px;height:20px}
 .abs{position:relative}
@@ -53,6 +53,8 @@ h2{font-size:22px;font-weight:600}
 .n.in .pv{font:600 10.5px var(--fd);color:var(--gc);background:var(--gb);border-radius:4px;padding:0 4px;margin-left:4px}
 .n.in .wn{color:var(--g5);font-weight:600;margin-left:3px}
 .n.in.none{color:var(--mu);font-style:italic}
+.n.pn{font:500 12.5px/1.35 var(--fd);display:flex;justify-content:space-between;gap:6px;padding:3px 8px;background:var(--sk)}
+.n.pn b{font:500 11px var(--fm);color:var(--mu)}
 .n.ag{font:500 12.5px/1.35 var(--fd);display:flex;justify-content:space-between;gap:6px;padding:3px 8px}
 .n.ag b{font:500 11px var(--fm);color:var(--mu)}
 .dg.hl .n:not(.on){opacity:.22}
@@ -68,8 +70,8 @@ h2{font-size:22px;font-weight:600}
 <button class="tog" id="tog">โหมดสี</button>
 <div class="wrap">
 <div class="eyebrow">ผังนโยบายระดับจังหวัดชลบุรี พ.ศ. 2580 · รายงานความก้าวหน้าครั้งที่ 2 (ฉบับกระชับ)</div>
-<h1>กลุ่มตัวชี้วัดสู่หน่วยงานหลัก</h1>
-<p class="lede">ตัวชี้วัดทั้ง 86 ตัว (ระดับจังหวัดและแผนผังรายสาขา) จัดตามด้านและกลุ่มย่อย แล้วโยงไปยังหน่วยงานหลักที่รับผิดชอบมาตรการซึ่งขับเคลื่อนตัวชี้วัดนั้น ชี้ที่กล่องใดเพื่อไล่เส้นทาง คลิกเพื่อตรึงและดูรายละเอียดในแถบด้านบน</p>
+<h1>กลุ่มตัวชี้วัด แผนผังเจ้าภาพ และหน่วยงานหลัก</h1>
+<p class="lede">ตัวชี้วัดทั้ง 86 ตัว (ระดับจังหวัดและแผนผังรายสาขา) จัดตามด้านและกลุ่มย่อย โยงไปยังแผนผังเจ้าภาพ แล้วต่อไปยังหน่วยงานหลักที่รับผิดชอบมาตรการซึ่งขับเคลื่อนตัวชี้วัดนั้น ชี้ที่กล่องใดเพื่อไล่เส้นทาง คลิกเพื่อตรึงและดูรายละเอียดในแถบด้านบน</p>
 <div class="kpis" id="kpis"></div>
 <div class="ctl">
 <label>แสดงหน่วยงาน <select id="topn"><option value="15">15 อันดับแรก</option><option value="25" selected>25 อันดับแรก</option><option value="40">40 อันดับแรก</option><option value="999">ทั้งหมด</option></select></label>
@@ -81,6 +83,7 @@ h2{font-size:22px;font-weight:600}
 <div class="leg" id="leg"></div>
 <ul class="note">
 <li>หน่วยงานหลักของตัวชี้วัดแต่ละตัวมาจากคอลัมน์หน่วยงานหลักของวิธีดำเนินการ ในมาตรการที่อยู่ในกลุ่มย่อยเดียวกับตัวชี้วัดและอยู่ในแผนผังเจ้าภาพของตัวชี้วัด (77 ตัว) ถ้าแผนผังเจ้าภาพไม่มีมาตรการในกลุ่มนั้น ใช้มาตรการของกลุ่มเดียวกันจากแผนผังอื่นแทน แสดงเป็นเส้นประ (6 ตัว) ตัวชี้วัดการลดก๊าซเรือนกระจก 3 ตัวไม่มีกลุ่มมาตรการรองรับโดยตรง จึงไม่มีเส้นไปยังหน่วยงาน รายงานไม่ได้ระบุหน่วยงานรับผิดชอบตัวชี้วัดไว้โดยตรง การโยงนี้เป็นการวิเคราะห์ของที่ปรึกษา</li>
+<li>ตัวเลขข้างชื่อแผนผังคือจำนวนตัวชี้วัดที่แผนผังนั้นเป็นเจ้าภาพ ชี้ที่ตัวชี้วัดใดจะเน้นเฉพาะหน่วยงานของตัวชี้วัดนั้น แม้เส้นจะผ่านกล่องแผนผังร่วมกับตัวชี้วัดอื่น</li>
 <li>ตัวเลขข้างชื่อหน่วยงานคือจำนวนตัวชี้วัดที่หน่วยงานนั้นเป็นหน่วยงานหลักของมาตรการที่ขับเคลื่อน ชื่อ อปท. ทุกรูปแบบ (เช่น อปท. 6 แห่ง, อปท.ในพื้นที่เป้าหมาย) รวมเป็น อปท. ชื่อเต็มของชื่อย่อตามตารางที่ 4-1 ของรายงาน ชี้ที่ชื่อเพื่อดู</li>
 <li>เครื่องหมาย ⚠ คือตัวชี้วัดที่ค่าปีฐานหรือค่าเป้าหมายไม่ตรงกันระหว่างตารางระดับจังหวัดกับแผนผังรายสาขา หรือระหว่างแผนผังด้วยกัน</li>
 </ul>
@@ -107,18 +110,20 @@ function build(){
  const doms=D.domains.filter(d=>inds.some(i=>i.dom===d.id));
  const grps=[];doms.forEach(d=>d.subs.forEach((s,j)=>{if(inds.some(i=>i.dom===d.id&&i.sub===j))grps.push({id:'g'+d.id+j,dom:d.id,sub:j,lab:s})}));
  doms.forEach(d=>nd['d'+d.id]={id:'d'+d.id,col:0,d});grps.forEach(g=>{nd[g.id]=g;g.col=1;E.push({a:'d'+g.dom,b:g.id,c:dv(g.dom)})});
- inds.forEach(i=>{const id='i'+i.id;nd[id]={id,col:2,i};E.push({a:'g'+i.dom+i.sub,b:id,c:dv(i.dom)});
-  const seen=new Set();Object.keys(i.ag).forEach(a=>{const aid=keep.has(a)?'a'+a:'aOTHER';if(seen.has(aid))return;seen.add(aid);nd[aid]=nd[aid]||{id:aid,col:3,ag:keep.has(a)?a:null};E.push({a:id,b:aid,c:dv(i.dom),ag:true,dash:i.mode==='group'})})});
+ inds.forEach(i=>{const id='i'+i.id,pid='p'+i.plan;nd[id]={id,col:2,i};E.push({a:'g'+i.dom+i.sub,b:id,c:dv(i.dom)});
+  nd[pid]=nd[pid]||{id:pid,col:3,plan:i.plan,n:0};nd[pid].n++;E.push({a:id,b:pid,c:dv(i.dom)});
+  const seen=new Set();Object.keys(i.ag).forEach(a=>{const aid=keep.has(a)?'a'+a:'aOTHER';if(seen.has(aid))return;seen.add(aid);nd[aid]=nd[aid]||{id:aid,col:4,ag:keep.has(a)?a:null};E.push({a:pid,b:aid,c:dv(i.dom),ag:true,dash:i.mode==='group',ind:id})})});
  if(nd.aOTHER)nd.aOTHER.rest=rest;
  G={E,nd,inds,grps,doms,agc,keep};
  $('#cnt').textContent=`ตัวชี้วัด ${inds.length} · หน่วยงาน ${rank.length}`;
  const nodeI=i=>`<div class="n in${i.mode==='none'?' none':''}" data-id="i${i.id}" style="--nc:${dv(i.dom)}" tabindex="0" title="${esc(i.n)} · แผนผังเจ้าภาพ ${esc(i.plan==='ALL'?'ทุกแผนผังร่วมขับเคลื่อน':P[i.plan].name)} · ฐาน ${esc(i.base)} · 2575 ${esc(i.t1)} · 2580 ${esc(i.t2)}${i.warn?' · ⚠ '+esc(i.warn):''}"><span class="pl">${esc(pl(i.plan))}</span>${esc(i.n)}${i.prov?`<span class="pv" style="--gc:${gv(i.prov)};--gb:${gbv(i.prov)}">จังหวัด·ป.${i.prov}</span>`:''}${i.warn?'<span class="wn">⚠</span>':''}</div>`;
- const agNodes=Object.values(nd).filter(n=>n.col===3);
+ const agNodes=Object.values(nd).filter(n=>n.col===4),plNodes=Object.values(nd).filter(n=>n.col===3);
  $('#dg').innerHTML=`<div class="dgi"><svg aria-hidden="true"></svg>
  <div><div class="ch">ด้าน (${doms.length})</div><div class="abs" id="c0">${doms.map(d=>`<div class="n dm" data-id="d${d.id}" style="--nc:${dv(d.id)}" tabindex="0">${esc(d.name)}</div>`).join('')}</div></div>
  <div><div class="ch">กลุ่มตัวชี้วัด (${grps.length})</div><div class="abs" id="c1">${grps.map(g=>`<div class="n gp" data-id="${g.id}" style="--nc:${dv(g.dom)}" tabindex="0">${esc(g.lab)}</div>`).join('')}</div></div>
  <div><div class="ch">ตัวชี้วัด (${inds.length}) · (อักษร) = แผนผังเจ้าภาพ</div><div id="c2">${inds.map(nodeI).join('')}</div></div>
- <div><div class="ch">หน่วยงานหลัก</div><div class="abs" id="c3">${agNodes.map(n=>n.id==='aOTHER'?`<div class="n ag" data-id="aOTHER" tabindex="0" title="${esc(n.rest.map(([a,c])=>full(a)+' ('+c+')').join('\n'))}"><span>หน่วยงานอื่น ${n.rest.length} แห่ง</span><b>…</b></div>`:`<div class="n ag" data-id="${esc(n.id)}" tabindex="0" title="${esc(full(n.ag))}"><span>${esc(n.ag)}</span><b>${agc[n.ag]}</b></div>`).join('')}</div></div></div>`;
+ <div><div class="ch">แผนผังเจ้าภาพ (${plNodes.length})</div><div class="abs" id="c3">${plNodes.map(n=>`<div class="n pn" data-id="${n.id}" tabindex="0" title="${esc(n.plan==='ALL'?'ทุกแผนผังร่วมขับเคลื่อน':P[n.plan].name)}"><span>${n.plan==='ALL'?'ทุกแผนผังร่วมขับเคลื่อน':esc('('+P[n.plan].letter+') '+P[n.plan].short)}</span><b>${n.n}</b></div>`).join('')}</div></div>
+ <div><div class="ch">หน่วยงานหลัก</div><div class="abs" id="c4">${agNodes.map(n=>n.id==='aOTHER'?`<div class="n ag" data-id="aOTHER" tabindex="0" title="${esc(n.rest.map(([a,c])=>full(a)+' ('+c+')').join('\n'))}"><span>หน่วยงานอื่น ${n.rest.length} แห่ง</span><b>…</b></div>`:`<div class="n ag" data-id="${esc(n.id)}" tabindex="0" title="${esc(full(n.ag))}"><span>${esc(n.ag)}</span><b>${agc[n.ag]}</b></div>`).join('')}</div></div></div>`;
  $('#leg').innerHTML=doms.map(d=>`<span><i class="sw" style="--c:${dv(d.id)}"></i>${esc(d.name)}</span>`).join('')+`<span><svg width="26" height="8"><path d="M1 4H25" stroke="var(--mu)" stroke-dasharray="3 3" stroke-width="1.4"/></svg> ใช้มาตรการของกลุ่มเดียวกันจากแผนผังอื่น</span>`;
  layout();wire();
 }
@@ -138,15 +143,22 @@ function layout(){
  const kids=id=>G.E.filter(e=>e.a===id).map(e=>e.b);
  doCol('#c1',G.grps.map(g=>g.id),id=>{const k=kids(id).map(mid);return (Math.min(...k)+Math.max(...k))/2});
  doCol('#c0',G.doms.map(d=>'d'+d.id),id=>{const k=kids(id).map(mid);return (Math.min(...k)+Math.max(...k))/2});
- const agIds=Object.values(G.nd).filter(n=>n.col===3).map(n=>n.id);
- doCol('#c3',agIds,id=>{if(id==='aOTHER')return H;const k=G.E.filter(e=>e.b===id).map(e=>mid(e.a));return k.reduce((a,b)=>a+b,0)/k.length});
+ const plIds=Object.values(G.nd).filter(n=>n.col===3).map(n=>n.id);
+ doCol('#c3',plIds,id=>{const k=G.E.filter(e=>e.b===id).map(e=>mid(e.a));return k.reduce((a,b)=>a+b,0)/k.length});
+ const agIds=Object.values(G.nd).filter(n=>n.col===4).map(n=>n.id);
+ doCol('#c4',agIds,id=>{if(id==='aOTHER')return H;const k=G.E.filter(e=>e.b===id).map(e=>mid(e.ind));return k.reduce((a,b)=>a+b,0)/k.length});
  const el={};box.querySelectorAll('.n').forEach(e=>el[e.dataset.id]=e.getBoundingClientRect());
  svg.innerHTML=G.E.map((e,k)=>{const a=el[e.a],b=el[e.b];if(!a||!b)return '';const x1=a.right-R.left,y1=a.top+a.height/2-R.top,x2=b.left-R.left,y2=b.top+b.height/2-R.top,mx=(x1+x2)/2;
   return `<path data-k="${k}" class="${e.ag?'ag':''}${e.dash?' dash':''}${G.eon&&G.eon.has(k)?' on':''}" d="M${x1},${y1}C${mx},${y1} ${mx},${y2} ${x2},${y2}" stroke="${e.c}"/>`}).join('');
 }
 function reach(id){const on=new Set([id]),eon=new Set();
- const go=(cur,dir)=>G.E.forEach((e,k)=>{const f=dir>0?e.a:e.b,t=dir>0?e.b:e.a;if(f===cur&&!eon.has(k)){eon.add(k);on.add(t);go(t,dir)}});
- go(id,1);go(id,-1);return [on,eon]}
+ /* ctx = set of indicator ids allowed through plan↔agency edges (null = any) */
+ const go=(cur,dir,ctx)=>G.E.forEach((e,k)=>{const f=dir>0?e.a:e.b,t=dir>0?e.b:e.a;if(f!==cur||eon.has(k))return;
+  if(e.ind&&ctx&&!ctx.has(e.ind))return;
+  let nc=ctx;if(t[0]==='i')nc=new Set([t]);else if(e.ind&&!ctx)nc=new Set([e.ind]);
+  if(t[0]==='i'&&ctx&&!ctx.has(t)&&cur[0]==='p')return;
+  eon.add(k);on.add(t);go(t,dir,nc)});
+ const st=id[0]==='i'?new Set([id]):null;go(id,1,st);go(id,-1,st);return [on,eon]}
 function show(id){const dg=$('#dg');
  if(!id){G.eon=null;dg.classList.remove('hl');dg.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));$('#info').innerHTML='<span class="mu">ชี้หรือคลิกกล่องใดก็ได้ในแผนภาพ</span>';return}
  const [on,eon]=reach(id);G.eon=eon;dg.classList.add('hl');
@@ -161,7 +173,9 @@ function info(id,on){
  if(n.col===2){const i=n.i;h=`<h3>${esc(i.n)}</h3><div class="mu">${esc(i.plan==='ALL'?'ทุกแผนผังร่วมขับเคลื่อน':P[i.plan].name)} · ฐาน ${esc(i.base)} → 2575 ${esc(i.t1)} → 2580 ${esc(i.t2)}</div>${i.warn?`<div style="color:var(--g5);font-size:13px">⚠ ${esc(i.warn)}</div>`:''}
   ${i.mode==='none'?'<div class="mu">ไม่มีมาตรการในกลุ่มเดียวกันรองรับโดยตรง</div>':`<div class="mu" style="margin-top:4px">มาตรการที่ขับเคลื่อน ${i.ms.length} รายการ${i.mode==='group'?' (จากแผนผังอื่นในกลุ่มเดียวกัน)':''}: ${i.ms.map(k=>{const m=D.measures[k];return esc(`(${P[m.plan].letter}) นโยบายที่ ${m.pno} มาตรการที่ ${m.mno} ${m.m}`)}).join(' · ')}</div>
   <div class="cl">${agList(i.ag)}</div><div class="mu" style="font-size:12.5px">ตัวเลข = จำนวนมาตรการที่หน่วยงานเป็นหน่วยงานหลัก</div>`}`}
- else if(n.col===3){const name=n.ag?full(n.ag):`หน่วยงานอื่น ${n.rest.length} แห่ง`;const gs=new Set(ii.map(i=>i.dom+i.sub));
+ else if(n.col===3){const ag={};ii.forEach(i=>Object.keys(i.ag).forEach(x=>ag[x]=(ag[x]||0)+1));const gs={};ii.forEach(i=>{const k=G.grps.find(g=>g.dom===i.dom&&g.sub===i.sub).lab;gs[k]=(gs[k]||0)+1});
+  h=`<h3>${esc(n.plan==='ALL'?'ทุกแผนผังร่วมขับเคลื่อน':P[n.plan].name)}</h3><div class="mu">เป็นแผนผังเจ้าภาพของตัวชี้วัด ${ii.length} ตัว ใน ${Object.keys(gs).length} กลุ่ม · หน่วยงานหลัก ${Object.keys(ag).length} หน่วยงาน</div><div class="cl">${Object.entries(gs).map(([g,c])=>`<span>${esc(g)}<b>${c}</b></span>`).join('')}</div><div class="cl" style="margin-top:6px">${agList(ag)}</div><div class="mu" style="font-size:12.5px">ตัวเลขข้างหน่วยงาน = จำนวนตัวชี้วัด</div>`}
+ else if(n.col===4){const name=n.ag?full(n.ag):`หน่วยงานอื่น ${n.rest.length} แห่ง`;const gs=new Set(ii.map(i=>i.dom+i.sub));
   h=`<h3>${esc(name)}</h3><div class="mu">เป็นหน่วยงานหลักของมาตรการที่ขับเคลื่อนตัวชี้วัด ${ii.length} ตัว ใน ${gs.size} กลุ่ม</div><div class="cl">${ii.map(i=>`<span title="${esc(i.n)}">${esc(pl(i.plan))} ${esc(i.n.length>48?i.n.slice(0,46)+'…':i.n)}</span>`).join('')}</div>`}
  else{const lab=n.col===0?n.d.name:n.lab;const ag={};ii.forEach(i=>Object.keys(i.ag).forEach(a=>ag[a]=(ag[a]||0)+1));
   h=`<h3>${esc(lab)}</h3><div class="mu">ตัวชี้วัด ${ii.length} ตัว · หน่วยงานหลัก ${Object.keys(ag).length} หน่วยงาน (ตัวเลข = จำนวนตัวชี้วัด)</div><div class="cl">${agList(ag)}</div>`}

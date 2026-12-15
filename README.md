@@ -1,10 +1,10 @@
-# กลุ่มตัวชี้วัดสู่หน่วยงานหลัก — ผังนโยบายระดับจังหวัดชลบุรี
+# กลุ่มตัวชี้วัด แผนผังเจ้าภาพ และหน่วยงานหลัก — ผังนโยบายระดับจังหวัดชลบุรี
 
-แผนภาพแบบโต้ตอบแสดงตัวชี้วัดทั้ง 86 ตัวของผังนโยบายระดับจังหวัดชลบุรี (ตัวชี้วัดระดับจังหวัด 22 ตัว และตัวชี้วัดของแผนผังรายสาขา) จัดตามด้านและกลุ่มย่อย แล้วโยงไปยังหน่วยงานหลักที่รับผิดชอบมาตรการซึ่งขับเคลื่อนตัวชี้วัดนั้น
+แผนภาพแบบโต้ตอบแสดงตัวชี้วัดทั้ง 86 ตัวของผังนโยบายระดับจังหวัดชลบุรี (ตัวชี้วัดระดับจังหวัด 22 ตัว และตัวชี้วัดของแผนผังรายสาขา) จัดตามด้านและกลุ่มย่อย โยงไปยังแผนผังรายสาขาที่เป็นเจ้าภาพ แล้วต่อไปยังหน่วยงานหลักที่รับผิดชอบมาตรการซึ่งขับเคลื่อนตัวชี้วัดนั้น
 
 **เปิดดูออนไลน์:** https://tnagrfx.github.io/chonburi-indicator-agencies/
 
-Interactive diagram of all 86 indicators in the Chonburi Provincial Policy Plan, grouped by domain and sub-group, linked to the lead agencies of the measures that drive each indicator.
+Interactive diagram of all 86 indicators in the Chonburi Provincial Policy Plan, grouped by domain and sub-group, linked to their host sectoral plans and onward to the lead agencies of the measures that drive each indicator.
 
 ## ไฟล์
 
